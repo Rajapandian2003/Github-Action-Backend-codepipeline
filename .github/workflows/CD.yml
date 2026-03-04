@@ -1,0 +1,23 @@
+name: sample-deploy
+
+on:
+  workflow_run:
+    workflows: ["sample CI"]
+    types:
+      - completed
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+    - name: Delete image
+      run: docker rmi -f image || true
+
+    - name: Pull the image
+      run: docker pull rajapandian2003/backend-github-action:latest
+
+    - name: Delete old container
+      run: docker rm -f container || true
+      
+    - name: Run the Container
+      run: docker run -d -p 5000:5000 --name container rajapandian2003/backend-github-action:latest
