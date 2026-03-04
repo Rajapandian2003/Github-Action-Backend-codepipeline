@@ -17,10 +17,14 @@ jobs:
         run: docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
       
       - name: Build image
-        run: sudo docker build -t image .
+        run: |
+          sudo docker build -t image .
+          docker images
       
       - name: Tag the image
-        run: sudo docker tag image rajapandian2003/backend-github-action
+        run: |
+          sudo docker tag image rajapandian2003/backend-github-action
+          docker images
       
       - name: Push to Dockerhub
         run: sudo docker push rajapandian2003/backend-github-action
