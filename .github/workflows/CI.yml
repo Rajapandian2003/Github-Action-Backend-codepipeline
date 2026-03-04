@@ -27,4 +27,4 @@ jobs:
           docker images
       
       - name: Push to Dockerhub
-        run: sudo docker push rajapandian2003/backend-github-action
+        run: sudo docker push rajapandian2003/backend-github-action:latest
