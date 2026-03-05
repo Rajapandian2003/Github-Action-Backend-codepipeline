@@ -1,8 +1,13 @@
 name: sample CI
+env:
+  IMAGE_NAME: node-image
+  USER_NAME: rajapandian2003
 
 on: 
   push: 
     branches: ["main"]
+    paths:
+      - 'scripts/**'
 
 jobs:
   build:
@@ -18,7 +23,7 @@ jobs:
       
       - name: Build image
         run: |
-          docker build -t node-image .
+          docker build -t $IMAGE_NAME .
           docker images
       
       - name: Tag the image
