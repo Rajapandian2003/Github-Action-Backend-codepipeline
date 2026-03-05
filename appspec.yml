@@ -2,7 +2,7 @@ version: 0.0
 os: linux
 files:
   # Specify the source and destination files/directories if needed
-  # For example:
+  # For example: 1
   - source: /
     destination: /home/ubuntu/backend/
 
