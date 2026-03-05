@@ -18,12 +18,12 @@ jobs:
       
       - name: Build image
         run: |
-          docker build -t image .
+          docker build -t node-image .
           docker images
       
       - name: Tag the image
         run: |
-          docker tag image rajapandian2003/backend-github-action
+          docker tag node-image rajapandian2003/backend-github-action
           docker images
       
       - name: Push to Dockerhub
