@@ -1,6 +1,4 @@
 #!/bin/bash
-
-#hi
 echo "Stopping old container"
 docker rm -f nodecontainer
 cd /home/ubuntu/backend

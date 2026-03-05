@@ -2,12 +2,14 @@ name: sample CI
 env:
   IMAGE_NAME: node-image
   USER_NAME: rajapandian2003
+  REPO_NAME: backend-github-action
+  VERSION: latest
 
 on: 
   push: 
     branches: ["main"]
-    paths:
-      - 'scripts/**'
+    #paths:
+      #- 'scripts/**'
 
 jobs:
   build:
@@ -28,8 +30,8 @@ jobs:
       
       - name: Tag the image
         run: |
-          docker tag node-image rajapandian2003/backend-github-action
+          docker tag $IMAGE_NAME $USER_NAME/$REPO_NAME
           docker images
       
       - name: Push to Dockerhub
-        run: docker push rajapandian2003/backend-github-action:latest
+        run: docker push $USER_NAME/$REPO_NAME:$VERSION
