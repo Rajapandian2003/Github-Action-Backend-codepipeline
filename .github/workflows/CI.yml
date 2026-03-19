@@ -16,6 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+
+      - name: Notify Google Chat
+        run: |
+          curl -X POST "${{ secrets.GCHAT_WEBHOOK }}" -H "Content-Type: application/json" -d '{
+                "text": "🚀 GitHub Pipeline Triggered for repo: '${{ github.repository }}'"
+              }'
       
       - name: Login to Dockerhub
         env:
